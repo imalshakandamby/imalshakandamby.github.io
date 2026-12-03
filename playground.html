@@ -1863,7 +1863,7 @@
     const viewerPrev = document.getElementById('viewerPrev');
     const viewerNext = document.getElementById('viewerNext');
     const viewerDownload = document.getElementById('viewerDownload');
-    let deck = null;                     // { dir, total, title }
+    let deck = null;                     // { dir, total, title, furthest }
     let deckPage = 1;
     let deckLoadTimer = null;
 
@@ -1887,6 +1887,7 @@
     function showDeckPage(n) {
       if (!deck) return;
       deckPage = Math.min(Math.max(1, n), deck.total);
+      deck.furthest = Math.max(deck.furthest, deckPage);
       viewerCount.textContent = deckPage + ' / ' + deck.total;
       viewerPrev.disabled = deckPage <= 1;
       viewerNext.disabled = deckPage >= deck.total;
@@ -1939,7 +1940,7 @@
       viewer.classList.toggle('is-deck', !!deckDir);
       if (deckDir) {
         viewerImage.style.backgroundImage = '';
-        deck = { dir: deckDir, total: parseInt(tile.getAttribute('data-pages'), 10) || 1, title };
+        deck = { dir: deckDir, total: parseInt(tile.getAttribute('data-pages'), 10) || 1, title, furthest: 1 };
         const pdfFile = tile.getAttribute('data-pdf');
         viewerDownload.hidden = !pdfFile;
         if (pdfFile) {
@@ -1955,24 +1956,45 @@
       document.body.style.overflow = 'hidden';
       viewerClose.focus();
       if (deckDir) showDeckPage(1);
+      openCard = { card: title, category: tile.getAttribute('data-category') || '' };
       if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track('playground-card-open', { card: title });
+        window.umami.track('playground-card-open', openCard);
       }
     };
+
+    /* How far into an Insights carousel the visitor got, sent once per view
+       when it closes (or when the tab is left with it still open) rather
+       than on every page turn. */
+    let openCard = null;
+    function trackDeckRead() {
+      if (!deck || deck.reported || !(window.umami && typeof window.umami.track === 'function')) return;
+      deck.reported = true;              // a back/forward return mustn't count the view twice
+      window.umami.track('insight-read', {
+        card: deck.title,
+        reached: deck.furthest,
+        total: deck.total,
+        finished: deck.furthest >= deck.total
+      });
+    }
+    window.addEventListener('pagehide', () => {
+      if (viewer.classList.contains('is-open')) trackDeckRead();
+    });
 
     const closeViewer = () => {
       viewer.classList.remove('is-open');
       viewer.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       if (viewer.classList.contains('is-deck')) {
+        trackDeckRead();
         deck = null;
         clearTimeout(deckLoadTimer);
         viewerDeckImg.removeAttribute('src');
         viewer.classList.remove('is-deck');
       }
       if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track('playground-card-close');
+        window.umami.track('playground-card-close', openCard || {});
       }
+      openCard = null;
     };
 
     tiles.forEach((tile) => {
