@@ -844,6 +844,23 @@
       letter-spacing: 0.01em;
     }
 
+    /* Insights thumbnails carry their own topic, so these cards drop the
+       dark scrim and the visible title. The title stays in the markup,
+       visually hidden, for screen readers, the popup heading and the
+       download filename. */
+    .tile[data-category="insights"]::after { content: none; }
+    .tile[data-category="insights"] .tile-body {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .note {
       margin-top: 1rem;
       color: var(--muted);
@@ -1586,96 +1603,96 @@
              page images (page-01.jpg, page-02.jpg, ...) and data-pages how many
              there are; the popup then opens as a square carousel with arrows.
              data-pdf is the original file behind the popup's download button.
-             Thumbnails live in assets/insights/thumbnails/insight-N.jpg and PDFs
+             Thumbnails live in assets/insights/thumbnails/insight-card-N.png and PDFs
              in assets/insights/pdfs/insight-N.pdf. Newest card goes first. -->
-        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-30.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-30" data-pages="10" data-pdf="assets/insights/pdfs/insight-30.pdf">
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-30.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-30" data-pages="10" data-pdf="assets/insights/pdfs/insight-30.pdf">
           <div class="tile-body"><h2 class="tile-title">Tips to Design Marketing Landing Pages</h2></div>
         </article>
-        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-29.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-29" data-pages="10" data-pdf="assets/insights/pdfs/insight-29.pdf">
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-29.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-29" data-pages="10" data-pdf="assets/insights/pdfs/insight-29.pdf">
           <div class="tile-body"><h2 class="tile-title">Designing for Data-Heavy Dashboards</h2></div>
         </article>
-        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-28.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-28" data-pages="12" data-pdf="assets/insights/pdfs/insight-28.pdf">
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-28.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-28" data-pages="12" data-pdf="assets/insights/pdfs/insight-28.pdf">
           <div class="tile-body"><h2 class="tile-title">Designing for Edge Cases in UX</h2></div>
         </article>
-        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-27.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-27" data-pages="12" data-pdf="assets/insights/pdfs/insight-27.pdf">
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-27.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-27" data-pages="12" data-pdf="assets/insights/pdfs/insight-27.pdf">
           <div class="tile-body"><h2 class="tile-title">Designing Digital Products for Kids</h2></div>
         </article>
-        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-26.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-26" data-pages="10" data-pdf="assets/insights/pdfs/insight-26.pdf">
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-26.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-26" data-pages="10" data-pdf="assets/insights/pdfs/insight-26.pdf">
           <div class="tile-body"><h2 class="tile-title">Imposter Syndrome in Design</h2></div>
         </article>
-        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-25.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-25" data-pages="10" data-pdf="assets/insights/pdfs/insight-25.pdf">
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-25.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-25" data-pages="10" data-pdf="assets/insights/pdfs/insight-25.pdf">
           <div class="tile-body"><h2 class="tile-title">UX Writing: Small Words, Big Impact</h2></div>
         </article>
-        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-24.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-24" data-pages="10" data-pdf="assets/insights/pdfs/insight-24.pdf">
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-24.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-24" data-pages="10" data-pdf="assets/insights/pdfs/insight-24.pdf">
           <div class="tile-body"><h2 class="tile-title">Service Design: Designing Beyond the Screen</h2></div>
         </article>
-        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-23.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-23" data-pages="12" data-pdf="assets/insights/pdfs/insight-23.pdf">
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-23.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-23" data-pages="12" data-pdf="assets/insights/pdfs/insight-23.pdf">
           <div class="tile-body"><h2 class="tile-title">If AI Can Design in Minutes… Why Does UX Still Take Time?</h2></div>
         </article>
-        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-22.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-22" data-pages="10" data-pdf="assets/insights/pdfs/insight-22.pdf">
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-22.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-22" data-pages="10" data-pdf="assets/insights/pdfs/insight-22.pdf">
           <div class="tile-body"><h2 class="tile-title">AI vs Human Creativity in Design</h2></div>
         </article>
-        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-21.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-21" data-pages="10" data-pdf="assets/insights/pdfs/insight-21.pdf">
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-21.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-21" data-pages="10" data-pdf="assets/insights/pdfs/insight-21.pdf">
           <div class="tile-body"><h2 class="tile-title">Color Psychology Isn’t Universal – It’s Situational</h2></div>
         </article>
-        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-20.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-20" data-pages="10" data-pdf="assets/insights/pdfs/insight-20.pdf">
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-20.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-20" data-pages="10" data-pdf="assets/insights/pdfs/insight-20.pdf">
           <div class="tile-body"><h2 class="tile-title">Prompt Engineering for UI/UX Designers</h2></div>
         </article>
-        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-19.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-19" data-pages="10" data-pdf="assets/insights/pdfs/insight-19.pdf">
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-19.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-19" data-pages="10" data-pdf="assets/insights/pdfs/insight-19.pdf">
           <div class="tile-body"><h2 class="tile-title">Voice &amp; Tone Guidelines in UX</h2></div>
         </article>
-        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-18.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-18" data-pages="11" data-pdf="assets/insights/pdfs/insight-18.pdf">
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-18.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-18" data-pages="11" data-pdf="assets/insights/pdfs/insight-18.pdf">
           <div class="tile-body"><h2 class="tile-title">Why Disabled Buttons Hurt UX – and What to Do Instead?</h2></div>
         </article>
-        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-17.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-17" data-pages="7" data-pdf="assets/insights/pdfs/insight-17.pdf">
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-17.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-17" data-pages="7" data-pdf="assets/insights/pdfs/insight-17.pdf">
           <div class="tile-body"><h2 class="tile-title">Emotional Burnout in UX Teams</h2></div>
         </article>
-        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-16.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-16" data-pages="10" data-pdf="assets/insights/pdfs/insight-16.pdf">
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-16.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-16" data-pages="10" data-pdf="assets/insights/pdfs/insight-16.pdf">
           <div class="tile-body"><h2 class="tile-title">The Power of Proper Requirement Gathering</h2></div>
         </article>
-        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-15.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-15" data-pages="10" data-pdf="assets/insights/pdfs/insight-15.pdf">
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-15.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-15" data-pages="10" data-pdf="assets/insights/pdfs/insight-15.pdf">
           <div class="tile-body"><h2 class="tile-title">Ethical UX for AI Products</h2></div>
         </article>
-        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-14.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-14" data-pages="10" data-pdf="assets/insights/pdfs/insight-14.pdf">
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-14.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-14" data-pages="10" data-pdf="assets/insights/pdfs/insight-14.pdf">
           <div class="tile-body"><h2 class="tile-title">Dark Mode? Light Mode? Or Both?</h2></div>
         </article>
-        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-13.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-13" data-pages="10" data-pdf="assets/insights/pdfs/insight-13.pdf">
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-13.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-13" data-pages="10" data-pdf="assets/insights/pdfs/insight-13.pdf">
           <div class="tile-body"><h2 class="tile-title">UX After Launch</h2></div>
         </article>
-        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-12.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-12" data-pages="10" data-pdf="assets/insights/pdfs/insight-12.pdf">
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-12.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-12" data-pages="10" data-pdf="assets/insights/pdfs/insight-12.pdf">
           <div class="tile-body"><h2 class="tile-title">Dark Mode Design</h2></div>
         </article>
-        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-11.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-11" data-pages="10" data-pdf="assets/insights/pdfs/insight-11.pdf">
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-11.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-11" data-pages="10" data-pdf="assets/insights/pdfs/insight-11.pdf">
           <div class="tile-body"><h2 class="tile-title">UX for Trust</h2></div>
         </article>
-        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-10.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-10" data-pages="10" data-pdf="assets/insights/pdfs/insight-10.pdf">
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-10.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-10" data-pages="10" data-pdf="assets/insights/pdfs/insight-10.pdf">
           <div class="tile-body"><h2 class="tile-title">How to Make Your UI Look AI-Powered</h2></div>
         </article>
-        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-9.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-9" data-pages="10" data-pdf="assets/insights/pdfs/insight-9.pdf">
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-9.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-9" data-pages="10" data-pdf="assets/insights/pdfs/insight-9.pdf">
           <div class="tile-body"><h2 class="tile-title">Designing for Cognitive Load</h2></div>
         </article>
-        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-8.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-8" data-pages="10" data-pdf="assets/insights/pdfs/insight-8.pdf">
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-8.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-8" data-pages="10" data-pdf="assets/insights/pdfs/insight-8.pdf">
           <div class="tile-body"><h2 class="tile-title">The UX of Silence</h2></div>
         </article>
-        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-7.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-7" data-pages="10" data-pdf="assets/insights/pdfs/insight-7.pdf">
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-7.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-7" data-pages="10" data-pdf="assets/insights/pdfs/insight-7.pdf">
           <div class="tile-body"><h2 class="tile-title">Emotional Design</h2></div>
         </article>
-        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-6.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-6" data-pages="10" data-pdf="assets/insights/pdfs/insight-6.pdf">
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-6.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-6" data-pages="10" data-pdf="assets/insights/pdfs/insight-6.pdf">
           <div class="tile-body"><h2 class="tile-title">UX Writing Matters</h2></div>
         </article>
-        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-5.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-5" data-pages="8" data-pdf="assets/insights/pdfs/insight-5.pdf">
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-5.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-5" data-pages="8" data-pdf="assets/insights/pdfs/insight-5.pdf">
           <div class="tile-body"><h2 class="tile-title">Effective Content Organization for Enhanced User Experience</h2></div>
         </article>
-        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-4.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-4" data-pages="8" data-pdf="assets/insights/pdfs/insight-4.pdf">
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-4.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-4" data-pages="8" data-pdf="assets/insights/pdfs/insight-4.pdf">
           <div class="tile-body"><h2 class="tile-title">Maintaining UX Consistency in the Face of Client Requests</h2></div>
         </article>
-        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-3.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-3" data-pages="10" data-pdf="assets/insights/pdfs/insight-3.pdf">
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-3.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-3" data-pages="10" data-pdf="assets/insights/pdfs/insight-3.pdf">
           <div class="tile-body"><h2 class="tile-title">User Research Methods for Enhancing UX Design</h2></div>
         </article>
-        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-2.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-2" data-pages="8" data-pdf="assets/insights/pdfs/insight-2.pdf">
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-2.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-2" data-pages="8" data-pdf="assets/insights/pdfs/insight-2.pdf">
           <div class="tile-body"><h2 class="tile-title">The Contexts of "Use" in HCI</h2></div>
         </article>
-        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-1.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-1" data-pages="10" data-pdf="assets/insights/pdfs/insight-1.pdf">
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-card-1.png');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-1" data-pages="10" data-pdf="assets/insights/pdfs/insight-1.pdf">
           <div class="tile-body"><h2 class="tile-title">Bauhaus Concept To UI/UX</h2></div>
         </article>
       </section>
