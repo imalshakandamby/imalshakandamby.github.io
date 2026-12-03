@@ -918,6 +918,168 @@
       background-repeat: no-repeat;
     }
 
+    /* ── Insights: square carousel mode ──
+       The same popup, switched by .is-deck: the image gives way to a square
+       stage that shows one page image at a time, with arrows either side.
+       Plain images (not a PDF reader) so it works anywhere, even when the
+       page is opened straight from disk. The card is sized so the square
+       always fits the viewport height. */
+    .viewer-count {
+      display: none;
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--ink-rgb),0.16);
+      white-space: nowrap;
+    }
+    .viewer-download { display: none; }
+    .viewer.is-deck .viewer-download {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--ink-rgb),0.24);
+      background: rgba(var(--ink-rgb),0.03);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .viewer.is-deck .viewer-download:hover {
+      background: rgba(var(--violet-rgb),0.16);
+      border-color: rgba(var(--violet-rgb),0.6);
+      color: var(--violet-lt);
+    }
+    .viewer.is-deck .viewer-download[hidden] { display: none; }
+    .viewer-download:focus-visible {
+      outline: 2px solid rgba(var(--violet-rgb),0.75);
+      outline-offset: 2px;
+    }
+    .viewer.is-deck .viewer-head { gap: 0.6rem; }
+    .viewer.is-deck .viewer-title { margin-right: auto; }
+    .viewer.is-deck .viewer-count { margin-left: 0; }
+
+    /* The arrows get their own columns either side of the post, so they
+       never cover it: card width = square + two gutters, and the square is
+       capped so it still fits the viewport height. */
+    .viewer-deck { display: none; }
+    .viewer.is-deck .viewer-card {
+      --deck-gutter: 72px;
+      --deck-pad: 1.1rem;
+      width: min(calc(720px + 2 * var(--deck-gutter)),
+                 100%,
+                 calc(100dvh - 2.5rem - 64px - 2 * var(--deck-pad) + 2 * var(--deck-gutter)));
+    }
+    .viewer.is-deck .viewer-image { display: none; }
+    .viewer.is-deck .viewer-count { display: inline-block; }
+    .viewer.is-deck .viewer-deck {
+      display: grid;
+      grid-template-columns: var(--deck-gutter) minmax(0, 1fr) var(--deck-gutter);
+      align-items: center;
+      padding: var(--deck-pad) 0;
+      touch-action: pan-y;               /* horizontal swipes turn pages */
+      user-select: none;
+    }
+    .viewer-deck__frame {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(var(--ink-rgb),0.04);
+      box-shadow: 0 10px 30px rgba(var(--shadow-rgb),calc(0.35*var(--shadow-a)));
+    }
+    .viewer-deck__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+      transition: opacity 0.18s ease;
+      -webkit-user-drag: none;
+    }
+    .viewer-deck.is-loading .viewer-deck__img { opacity: 0.25; }
+    .viewer-deck.is-error .viewer-deck__img { opacity: 0; }
+    .viewer-deck__status {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .viewer-deck.is-loading .viewer-deck__status,
+    .viewer-deck.is-error .viewer-deck__status { display: flex; }
+    .viewer-deck__spinner {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--violet-rgb),0.25);
+      border-top-color: var(--violet);
+      animation: viewer-spin 0.8s linear infinite;
+    }
+    .viewer-deck.is-error .viewer-deck__spinner { display: none; }
+    @keyframes viewer-spin { to { transform: rotate(360deg); } }
+
+    .viewer-arrow {
+      grid-row: 1;
+      justify-self: center;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      background: rgba(var(--surface-rgb),0.82);
+      border: 1px solid rgba(var(--violet-rgb),0.38);
+      box-shadow: 0 6px 18px rgba(var(--shadow-rgb),calc(0.35*var(--shadow-a)));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s;
+    }
+    .viewer-arrow--prev { grid-column: 1; }
+    .viewer-arrow--next { grid-column: 3; }
+    .viewer-arrow:hover:not(:disabled) {
+      background: rgba(var(--violet-rgb),0.22);
+      border-color: rgba(var(--violet-rgb),0.7);
+      transform: scale(1.06);
+    }
+    .viewer-arrow:focus-visible {
+      outline: 2px solid rgba(var(--violet-rgb),0.75);
+      outline-offset: 2px;
+    }
+    .viewer-arrow:disabled { opacity: 0.3; cursor: default; }
+    /* phones: the post takes the full width and the arrows move to a bar
+       underneath it, still clear of the content */
+    @media (max-width: 600px) {
+      .viewer.is-deck .viewer-card {
+        --deck-gutter: 0px;
+        width: min(100%, calc(100dvh - 2.5rem - 64px - 70px));
+      }
+      .viewer.is-deck .viewer-deck {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.75rem;
+        padding: 0 0 0.85rem;
+      }
+      .viewer-deck__frame { grid-column: 1 / -1; border-radius: 0; box-shadow: none; }
+      .viewer-arrow { grid-row: 2; width: 40px; height: 40px; }
+      .viewer-arrow--prev { grid-column: 1; justify-self: start; margin-left: 0.85rem; }
+      .viewer-arrow--next { grid-column: 2; justify-self: end; margin-right: 0.85rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .viewer-deck__spinner { animation-duration: 2s; }
+    }
+
     @media (max-width: 960px) {
       .tile--a,
       .tile--b,
@@ -1303,6 +1465,7 @@
           <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="ui-concepts">UI Concepts</button>
           <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="brand-systems">Brand Systems</button>
           <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="graphic-design">Graphic Design</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="insights">Insights</button>
         </div>
 
         <div class="filter-select" id="filterSelect">
@@ -1314,6 +1477,7 @@
             <button type="button" class="filter-select-option is-active" role="option" aria-selected="true" data-filter="ui-concepts">UI Concepts</button>
             <button type="button" class="filter-select-option" role="option" aria-selected="false" data-filter="brand-systems">Brand Systems</button>
             <button type="button" class="filter-select-option" role="option" aria-selected="false" data-filter="graphic-design">Graphic Design</button>
+            <button type="button" class="filter-select-option" role="option" aria-selected="false" data-filter="insights">Insights</button>
           </div>
         </div>
       </div>
@@ -1418,6 +1582,102 @@
         <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/images/playground/playground-card-30.jpg');background-size:cover;background-position:center;" data-category="graphic-design">
           <div class="tile-body"><h2 class="tile-title">Sri Lankan Heritage Art</h2></div>
         </article>
+        <!-- Insights: knowledge-sharing carousels. data-deck is the folder of
+             page images (page-01.jpg, page-02.jpg, ...) and data-pages how many
+             there are; the popup then opens as a square carousel with arrows.
+             data-pdf is the original file behind the popup's download button.
+             Thumbnails live in assets/insights/thumbnails/insight-N.jpg and PDFs
+             in assets/insights/pdfs/insight-N.pdf. Newest card goes first. -->
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-30.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-30" data-pages="10" data-pdf="assets/insights/pdfs/insight-30.pdf">
+          <div class="tile-body"><h2 class="tile-title">Tips to Design Marketing Landing Pages</h2></div>
+        </article>
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-29.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-29" data-pages="10" data-pdf="assets/insights/pdfs/insight-29.pdf">
+          <div class="tile-body"><h2 class="tile-title">Designing for Data-Heavy Dashboards</h2></div>
+        </article>
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-28.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-28" data-pages="12" data-pdf="assets/insights/pdfs/insight-28.pdf">
+          <div class="tile-body"><h2 class="tile-title">Designing for Edge Cases in UX</h2></div>
+        </article>
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-27.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-27" data-pages="12" data-pdf="assets/insights/pdfs/insight-27.pdf">
+          <div class="tile-body"><h2 class="tile-title">Designing Digital Products for Kids</h2></div>
+        </article>
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-26.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-26" data-pages="10" data-pdf="assets/insights/pdfs/insight-26.pdf">
+          <div class="tile-body"><h2 class="tile-title">Imposter Syndrome in Design</h2></div>
+        </article>
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-25.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-25" data-pages="10" data-pdf="assets/insights/pdfs/insight-25.pdf">
+          <div class="tile-body"><h2 class="tile-title">UX Writing: Small Words, Big Impact</h2></div>
+        </article>
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-24.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-24" data-pages="10" data-pdf="assets/insights/pdfs/insight-24.pdf">
+          <div class="tile-body"><h2 class="tile-title">Service Design: Designing Beyond the Screen</h2></div>
+        </article>
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-23.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-23" data-pages="12" data-pdf="assets/insights/pdfs/insight-23.pdf">
+          <div class="tile-body"><h2 class="tile-title">If AI Can Design in Minutes… Why Does UX Still Take Time?</h2></div>
+        </article>
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-22.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-22" data-pages="10" data-pdf="assets/insights/pdfs/insight-22.pdf">
+          <div class="tile-body"><h2 class="tile-title">AI vs Human Creativity in Design</h2></div>
+        </article>
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-21.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-21" data-pages="10" data-pdf="assets/insights/pdfs/insight-21.pdf">
+          <div class="tile-body"><h2 class="tile-title">Color Psychology Isn’t Universal – It’s Situational</h2></div>
+        </article>
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-20.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-20" data-pages="10" data-pdf="assets/insights/pdfs/insight-20.pdf">
+          <div class="tile-body"><h2 class="tile-title">Prompt Engineering for UI/UX Designers</h2></div>
+        </article>
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-19.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-19" data-pages="10" data-pdf="assets/insights/pdfs/insight-19.pdf">
+          <div class="tile-body"><h2 class="tile-title">Voice &amp; Tone Guidelines in UX</h2></div>
+        </article>
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-18.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-18" data-pages="11" data-pdf="assets/insights/pdfs/insight-18.pdf">
+          <div class="tile-body"><h2 class="tile-title">Why Disabled Buttons Hurt UX – and What to Do Instead?</h2></div>
+        </article>
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-17.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-17" data-pages="7" data-pdf="assets/insights/pdfs/insight-17.pdf">
+          <div class="tile-body"><h2 class="tile-title">Emotional Burnout in UX Teams</h2></div>
+        </article>
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-16.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-16" data-pages="10" data-pdf="assets/insights/pdfs/insight-16.pdf">
+          <div class="tile-body"><h2 class="tile-title">The Power of Proper Requirement Gathering</h2></div>
+        </article>
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-15.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-15" data-pages="10" data-pdf="assets/insights/pdfs/insight-15.pdf">
+          <div class="tile-body"><h2 class="tile-title">Ethical UX for AI Products</h2></div>
+        </article>
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-14.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-14" data-pages="10" data-pdf="assets/insights/pdfs/insight-14.pdf">
+          <div class="tile-body"><h2 class="tile-title">Dark Mode? Light Mode? Or Both?</h2></div>
+        </article>
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-13.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-13" data-pages="10" data-pdf="assets/insights/pdfs/insight-13.pdf">
+          <div class="tile-body"><h2 class="tile-title">UX After Launch</h2></div>
+        </article>
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-12.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-12" data-pages="10" data-pdf="assets/insights/pdfs/insight-12.pdf">
+          <div class="tile-body"><h2 class="tile-title">Dark Mode Design</h2></div>
+        </article>
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-11.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-11" data-pages="10" data-pdf="assets/insights/pdfs/insight-11.pdf">
+          <div class="tile-body"><h2 class="tile-title">UX for Trust</h2></div>
+        </article>
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-10.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-10" data-pages="10" data-pdf="assets/insights/pdfs/insight-10.pdf">
+          <div class="tile-body"><h2 class="tile-title">How to Make Your UI Look AI-Powered</h2></div>
+        </article>
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-9.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-9" data-pages="10" data-pdf="assets/insights/pdfs/insight-9.pdf">
+          <div class="tile-body"><h2 class="tile-title">Designing for Cognitive Load</h2></div>
+        </article>
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-8.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-8" data-pages="10" data-pdf="assets/insights/pdfs/insight-8.pdf">
+          <div class="tile-body"><h2 class="tile-title">The UX of Silence</h2></div>
+        </article>
+        <article class="tile tile--e" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-7.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-7" data-pages="10" data-pdf="assets/insights/pdfs/insight-7.pdf">
+          <div class="tile-body"><h2 class="tile-title">Emotional Design</h2></div>
+        </article>
+        <article class="tile tile--d" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-6.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-6" data-pages="10" data-pdf="assets/insights/pdfs/insight-6.pdf">
+          <div class="tile-body"><h2 class="tile-title">UX Writing Matters</h2></div>
+        </article>
+        <article class="tile tile--c" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-5.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-5" data-pages="8" data-pdf="assets/insights/pdfs/insight-5.pdf">
+          <div class="tile-body"><h2 class="tile-title">Effective Content Organization for Enhanced User Experience</h2></div>
+        </article>
+        <article class="tile tile--b" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-4.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-4" data-pages="8" data-pdf="assets/insights/pdfs/insight-4.pdf">
+          <div class="tile-body"><h2 class="tile-title">Maintaining UX Consistency in the Face of Client Requests</h2></div>
+        </article>
+        <article class="tile tile--a" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-3.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-3" data-pages="10" data-pdf="assets/insights/pdfs/insight-3.pdf">
+          <div class="tile-body"><h2 class="tile-title">User Research Methods for Enhancing UX Design</h2></div>
+        </article>
+        <article class="tile tile--g" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-2.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-2" data-pages="8" data-pdf="assets/insights/pdfs/insight-2.pdf">
+          <div class="tile-body"><h2 class="tile-title">The Contexts of "Use" in HCI</h2></div>
+        </article>
+        <article class="tile tile--f" role="button" tabindex="0" style="background-image:url('assets/insights/thumbnails/insight-1.jpg');background-size:cover;background-position:center;" data-category="insights" data-deck="assets/images/playground/insights/insight-1" data-pages="10" data-pdf="assets/insights/pdfs/insight-1.pdf">
+          <div class="tile-body"><h2 class="tile-title">Bauhaus Concept To UI/UX</h2></div>
+        </article>
       </section>
 
 
@@ -1428,9 +1688,29 @@
     <div class="viewer-card" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
       <div class="viewer-head">
         <h3 class="viewer-title" id="viewerTitle">Project Preview</h3>
+        <span class="viewer-count" id="viewerCount" aria-live="polite"></span>
+        <a class="viewer-download" id="viewerDownload" href="#" download aria-label="Download PDF" title="Download PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+        </a>
         <button class="viewer-close" type="button" id="viewerClose" aria-label="Close viewer">&times;</button>
       </div>
       <div class="viewer-image" id="viewerImage"></div>
+      <!-- square carousel stage for Insights -->
+      <div class="viewer-deck" id="viewerDeck">
+        <div class="viewer-deck__frame">
+          <img class="viewer-deck__img" id="viewerDeckImg" alt="" decoding="async">
+          <div class="viewer-deck__status" id="viewerStatus" aria-live="polite">
+            <span class="viewer-deck__spinner" aria-hidden="true"></span>
+            <span class="viewer-deck__msg">Loading…</span>
+          </div>
+        </div>
+        <button class="viewer-arrow viewer-arrow--prev" type="button" id="viewerPrev" aria-label="Previous page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="viewer-arrow viewer-arrow--next" type="button" id="viewerNext" aria-label="Next page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1556,15 +1836,108 @@
     const viewerTitle = document.getElementById('viewerTitle');
     const tiles = document.querySelectorAll('.tile');
 
+    /* ── Insights: square carousel ──
+       Each carousel is a folder of page images (page-01.jpg ...). The
+       neighbouring pages are preloaded so turning a page is instant. */
+    const viewerDeck = document.getElementById('viewerDeck');
+    const viewerDeckImg = document.getElementById('viewerDeckImg');
+    const viewerStatus = document.getElementById('viewerStatus');
+    const viewerCount = document.getElementById('viewerCount');
+    const viewerPrev = document.getElementById('viewerPrev');
+    const viewerNext = document.getElementById('viewerNext');
+    const viewerDownload = document.getElementById('viewerDownload');
+    let deck = null;                     // { dir, total, title }
+    let deckPage = 1;
+    let deckLoadTimer = null;
+
+    const deckSrc = (n) => deck.dir + '/page-' + String(n).padStart(2, '0') + '.jpg';
+
+    function setDeckStatus(state) {
+      clearTimeout(deckLoadTimer);
+      viewerDeck.classList.remove('is-error');
+      if (state === 'loading') {
+        // only show the spinner if the page takes a moment, to avoid a flash
+        deckLoadTimer = setTimeout(() => viewerDeck.classList.add('is-loading'), 120);
+      } else {
+        viewerDeck.classList.remove('is-loading');
+        if (state === 'error') {
+          viewerDeck.classList.add('is-error');
+          viewerStatus.querySelector('.viewer-deck__msg').textContent = 'This page couldn’t be loaded.';
+        }
+      }
+    }
+
+    function showDeckPage(n) {
+      if (!deck) return;
+      deckPage = Math.min(Math.max(1, n), deck.total);
+      viewerCount.textContent = deckPage + ' / ' + deck.total;
+      viewerPrev.disabled = deckPage <= 1;
+      viewerNext.disabled = deckPage >= deck.total;
+      viewerStatus.querySelector('.viewer-deck__msg').textContent = 'Loading…';
+      setDeckStatus('loading');
+      viewerDeckImg.alt = deck.title + ', page ' + deckPage + ' of ' + deck.total;
+      viewerDeckImg.src = deckSrc(deckPage);
+      [deckPage + 1, deckPage - 1].forEach((m) => {
+        if (m >= 1 && m <= deck.total) { const pre = new Image(); pre.src = deckSrc(m); }
+      });
+    }
+
+    viewerDeckImg.addEventListener('load', () => setDeckStatus('ready'));
+    viewerDeckImg.addEventListener('error', () => { if (deck) setDeckStatus('error'); });
+
+    function stepDeck(delta) {
+      if (!deck) return;
+      const next = deckPage + delta;
+      if (next < 1 || next > deck.total) return;
+      showDeckPage(next);
+    }
+
+    viewerDownload.addEventListener('click', () => {
+      if (deck && window.umami && typeof window.umami.track === 'function') {
+        window.umami.track('insight-download', { card: deck.title });
+      }
+    });
+
+    viewerPrev.addEventListener('click', () => stepDeck(-1));
+    viewerNext.addEventListener('click', () => stepDeck(1));
+
+    // swipe to turn pages on touch screens
+    let swipeX = null, swipeY = null;
+    viewerDeck.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY;
+    }, { passive: true });
+    viewerDeck.addEventListener('touchend', (e) => {
+      if (swipeX === null) return;
+      const dx = e.changedTouches[0].clientX - swipeX;
+      const dy = e.changedTouches[0].clientY - swipeY;
+      swipeX = swipeY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepDeck(dx < 0 ? 1 : -1);
+    });
+
     const openViewer = (tile) => {
       const title = tile.querySelector('.tile-title')?.textContent?.trim() || 'Project Preview';
-      const image = tile.style.backgroundImage || getComputedStyle(tile).backgroundImage;
+      const deckDir = tile.getAttribute('data-deck');
       viewerTitle.textContent = title;
-      viewerImage.style.backgroundImage = image;
+      viewer.classList.toggle('is-deck', !!deckDir);
+      if (deckDir) {
+        viewerImage.style.backgroundImage = '';
+        deck = { dir: deckDir, total: parseInt(tile.getAttribute('data-pages'), 10) || 1, title };
+        const pdfFile = tile.getAttribute('data-pdf');
+        viewerDownload.hidden = !pdfFile;
+        if (pdfFile) {
+          viewerDownload.href = pdfFile;
+          viewerDownload.setAttribute('download', title.replace(/[\\/:*?"<>|]+/g, '-') + '.pdf');
+        }
+      } else {
+        const image = tile.style.backgroundImage || getComputedStyle(tile).backgroundImage;
+        viewerImage.style.backgroundImage = image;
+      }
       viewer.classList.add('is-open');
       viewer.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       viewerClose.focus();
+      if (deckDir) showDeckPage(1);
       if (window.umami && typeof window.umami.track === 'function') {
         window.umami.track('playground-card-open', { card: title });
       }
@@ -1574,6 +1947,12 @@
       viewer.classList.remove('is-open');
       viewer.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (viewer.classList.contains('is-deck')) {
+        deck = null;
+        clearTimeout(deckLoadTimer);
+        viewerDeckImg.removeAttribute('src');
+        viewer.classList.remove('is-deck');
+      }
       if (window.umami && typeof window.umami.track === 'function') {
         window.umami.track('playground-card-close');
       }
@@ -1595,7 +1974,10 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && viewer.classList.contains('is-open')) closeViewer();
+      if (!viewer.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeViewer();
+      else if (viewer.classList.contains('is-deck') && event.key === 'ArrowRight') { event.preventDefault(); stepDeck(1); }
+      else if (viewer.classList.contains('is-deck') && event.key === 'ArrowLeft') { event.preventDefault(); stepDeck(-1); }
     });
   </script>
   
