@@ -819,6 +819,8 @@
       inset: 0;
       background: linear-gradient(to top, rgba(var(--tile-scrim-rgb),0.92), rgba(var(--tile-scrim-rgb),0.2) 52%, rgba(var(--tile-scrim-rgb),0.08));
       z-index: -1;
+      opacity: 0;
+      transition: opacity 0.28s ease;
     }
 
     .tile--a,
@@ -835,6 +837,9 @@
       padding: 1rem;
       display: flex;
       align-items: flex-end;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
 
     .tile-title {
@@ -844,21 +849,19 @@
       letter-spacing: 0.01em;
     }
 
-    /* Insights thumbnails carry their own topic, so these cards drop the
-       dark scrim and the visible title. The title stays in the markup,
-       visually hidden, for screen readers, the popup heading and the
-       download filename. */
-    .tile[data-category="insights"]::after { content: none; }
-    .tile[data-category="insights"] .tile-body {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      clip-path: inset(50%);
-      white-space: nowrap;
+    /* Cards show only their image until hovered (or focused from the
+       keyboard), then the scrim and title fade in. Opacity, not display,
+       so the title is still read by screen readers and by the popup. */
+    .tile:hover::after,
+    .tile:focus-visible::after,
+    .tile:hover .tile-body,
+    .tile:focus-visible .tile-body {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tile::after,
+      .tile-body { transition: none; transform: none; }
     }
 
     .note {
